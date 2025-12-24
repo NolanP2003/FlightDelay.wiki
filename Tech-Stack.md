@@ -1,5 +1,3 @@
-## 🔧 Technology Stack
-
 ### **Core Framework**
 - ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) – Primary language (99.3% of repository)
 - ![Apache Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) – Distributed processing engine
