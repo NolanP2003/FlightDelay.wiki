@@ -400,6 +400,48 @@ FlightDelay performs comprehensive EDA in Step1_Data_Visualization.ipynb:
 
 ---
 
+## 🚀 Deployment Architecture
+
+### Google Cloud Platform (GCP) Virtual Machine
+
+FlightDelay runs on a GCP VM with the following setup:
+
+**VM Configuration:**
+- **Location:** Google Cloud Compute Engine
+- **Operating System:** Linux (Ubuntu recommended)
+- **Memory:** Minimum 16GB RAM for Spark driver and executors
+- **Storage:** Sufficient space for dataset, models, and Parquet outputs
+
+**Required Services:**
+1. **Apache Kafka** – Message broker for streaming data
+   - Service management: `sudo systemctl status/start/stop kafka`
+   - Must be running before starting producer
+2. **Apache Spark** – Distributed data processing engine
+   - Initialized via findspark in Python
+3. **Jupyter Lab** – Interactive notebook environment
+   - For running Step1, Step2, Step3 notebooks
+4. **Flask Server** – Web application server
+   - Serves predictions dashboard on port 5000
+
+**Deployment Steps:**
+1. SSH into GCP VM
+2. Create project directory (e.g., "Project")
+3. Upload files: Step1-3 notebooks, app.py, kafka_producer.py, flight_data.csv
+4. Verify Kafka is active: `sudo systemctl status kafka`
+5. Run Step2 notebook in Jupyter Lab (trains and saves models)
+6. Start Kafka producer in terminal: `python3 kafka_producer.py`
+7. Run Step3 notebook (starts Spark streaming)
+8. Start Flask app in separate terminal: `python3 app.py`
+9. Access dashboard: `http://<VM_IP>:5000`
+
+**Process Management:**
+- Kafka producer runs continuously (background terminal)
+- Spark streaming runs continuously (Jupyter notebook)
+- Flask app runs continuously (background terminal)
+- All three must be active simultaneously for real-time predictions
+
+---
+
 ## 🎯 Key Feature Highlights
 
 **What makes FlightDelay powerful:**
