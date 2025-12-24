@@ -1,10 +1,6 @@
-# Our Team
-
----
-
 ## 🎯 Overview
 
-Our team is dedicated to building an innovative platform for creating and experiencing interactive choose-your-own-adventure stories. We're passionate about empowering writers and readers to explore limitless narrative possibilities.
+Our team is dedicated to building a real-time flight delay prediction system that leverages big data streaming and machine learning to forecast severe delays before they occur. We're passionate about applying cutting-edge technologies like Apache Kafka, Apache Spark, and distributed machine learning to solve real-world challenges in aviation operations and passenger experience.
 
 ---
 
